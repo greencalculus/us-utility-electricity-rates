@@ -1,6 +1,6 @@
 {
  "name": "us-utility-electricity-rates",
- "title": "US Utility Residential Electricity Prices, Monthly since 1990",
+ "title": "US Utility Electricity Rates: Residential Price per kWh at the 40 Largest Utilities, Monthly since 1990",
  "licenses": [
   {
    "name": "CC-BY-4.0",
@@ -8,7 +8,7 @@
   }
  ],
  "homepage": "https://greencalculus.com/data/utility-rates/",
- "version": "2026.11.09",
+ "version": "2026.12.07",
  "resources": [
   {
    "name": "utilities",
@@ -436,6 +436,231 @@
       "name": "price_cents_per_kwh",
       "type": "number",
       "description": "Residential price"
+     }
+    ]
+   }
+  },
+  {
+   "name": "utility-official-tariffs",
+   "path": "utility-official-tariffs.csv",
+   "format": "csv",
+   "title": "Official tariff or rates page for each utility",
+   "schema": {
+    "fields": [
+     {
+      "name": "utility",
+      "type": "string",
+      "description": "Slug of the utility, as in utilities.csv"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Common name"
+     },
+     {
+      "name": "states",
+      "type": "string",
+      "description": "States served"
+     },
+     {
+      "name": "official_source",
+      "type": "string",
+      "description": "What the link is, as named by the utility"
+     },
+     {
+      "name": "official_url",
+      "type": "string",
+      "description": "Link to the tariff, rate book or rates page"
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "tariff (the filed document), tariff page, rates page, rate summary, price plan or retail plans"
+     },
+     {
+      "name": "facts_checked",
+      "type": "string",
+      "description": "Latest date we read filed figures from this source for the live page, where recorded"
+     },
+     {
+      "name": "archive_url",
+      "type": "string",
+      "description": "Internet Archive copy, where the live site refuses some visitors"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Access or regulation note"
+     },
+     {
+      "name": "page_url",
+      "type": "string",
+      "description": "GreenCalculus page for this utility"
+     }
+    ]
+   }
+  },
+  {
+   "name": "price-to-compare-current",
+   "path": "price-to-compare-current.csv",
+   "format": "csv",
+   "title": "Default supply price (price to compare) for 20 service areas at 16 utilities in 8 retail-choice states",
+   "schema": {
+    "fields": [
+     {
+      "name": "area_id",
+      "type": "string",
+      "description": "Default-service area"
+     },
+     {
+      "name": "utility",
+      "type": "string",
+      "description": "Utility page slug"
+     },
+     {
+      "name": "state",
+      "type": "string",
+      "description": "State"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Utility or service area"
+     },
+     {
+      "name": "area",
+      "type": "string",
+      "description": "Places served"
+     },
+     {
+      "name": "price_cents_per_kwh",
+      "type": "number",
+      "description": "Default supply price for homes, as filed; first tier or the winter price where it varies"
+     },
+     {
+      "name": "in_force_from",
+      "type": "string",
+      "description": "First day of the price"
+     },
+     {
+      "name": "in_force_to",
+      "type": "string",
+      "description": "Last day, where published"
+     },
+     {
+      "name": "covers",
+      "type": "string",
+      "description": "What the price includes"
+     },
+     {
+      "name": "changes",
+      "type": "string",
+      "description": "When the price normally changes"
+     },
+     {
+      "name": "next_from",
+      "type": "string",
+      "description": "Start of the next known price"
+     },
+     {
+      "name": "next_cents_per_kwh",
+      "type": "number",
+      "description": "Next price, where published"
+     },
+     {
+      "name": "next_status",
+      "type": "string",
+      "description": "approved, projected, auction or filing"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Tiers, seasons and other notes"
+     },
+     {
+      "name": "official_url",
+      "type": "string",
+      "description": "Where the utility or regulator publishes it"
+     },
+     {
+      "name": "page_url",
+      "type": "string",
+      "description": "GreenCalculus page"
+     }
+    ]
+   }
+  },
+  {
+   "name": "price-to-compare-history",
+   "path": "price-to-compare-history.csv",
+   "format": "csv",
+   "title": "Price to compare by month since 2017, one row for each month in the published record (a month the record skips has no row)",
+   "schema": {
+    "fields": [
+     {
+      "name": "area_id",
+      "type": "string",
+      "description": "Default-service area"
+     },
+     {
+      "name": "month",
+      "type": "string",
+      "description": "YYYY-MM the price took effect"
+     },
+     {
+      "name": "price_cents_per_kwh",
+      "type": "number",
+      "description": "Default supply price"
+     }
+    ]
+   }
+  },
+  {
+   "name": "supplier-switching-state-reports",
+   "path": "supplier-switching-state-reports.csv",
+   "format": "csv",
+   "title": "What homes on a competitive supplier paid above the default price, from state reports",
+   "schema": {
+    "fields": [
+     {
+      "name": "state",
+      "type": "string",
+      "description": "State"
+     },
+     {
+      "name": "who",
+      "type": "string",
+      "description": "Homes covered"
+     },
+     {
+      "name": "period",
+      "type": "string",
+      "description": "Report period"
+     },
+     {
+      "name": "extra_paid_usd",
+      "type": "integer",
+      "description": "Paid above the default price in the period, US dollars"
+     },
+     {
+      "name": "cumulative_usd",
+      "type": "integer",
+      "description": "Paid above the default price since cumulative_from"
+     },
+     {
+      "name": "cumulative_from",
+      "type": "string",
+      "description": "Start of the cumulative total"
+     },
+     {
+      "name": "source",
+      "type": "string",
+      "description": "Who counted it"
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Report"
      }
     ]
    }

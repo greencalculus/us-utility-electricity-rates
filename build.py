@@ -11,6 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 d = json.load(open(os.path.join(HERE, 'source', 'utility-rates.json')))
 U = sorted(d['utilities'], key=lambda u: u['rank'])
 PACK = []
+TITLE = 'US Utility Electricity Rates: Residential Price per kWh at the 40 Largest Utilities, Monthly since 1990'
+VERSION = '2026.12.07'
 
 def write(name, title, fields, rows):
     with open(os.path.join(HERE, name), 'w', newline='') as fh:
@@ -40,7 +42,25 @@ n['utility-supply-split.csv'] = write('utility-supply-split.csv', 'Who supplies 
 n['utility-service-counties.csv'] = write('utility-service-counties.csv', 'Counties served', [ID, ('state', S, 'State'), ('county', S, 'County; may be served in part')], [[u['slug'], st, c] for u in U for st, cs in u['counties'].items() for c in cs])
 n['us-and-state-prices-annual.csv'] = write('us-and-state-prices-annual.csv', 'US and state yearly price', [('area', S, 'US or state'), ('year', I, 'Year'), ('price_cents_per_kwh', N, 'Residential price')], [['US'] + r[:2] for r in d['us_annual']] + [[st] + r[:2] for st, v in sorted(d['states_annual'].items()) for r in v])
 
-json.dump({'name': 'us-utility-electricity-rates', 'title': 'US Utility Residential Electricity Prices, Monthly since 1990', 'licenses': [{'name': 'CC-BY-4.0', 'path': 'https://creativecommons.org/licenses/by/4.0/'}], 'homepage': 'https://greencalculus.com/data/utility-rates/', 'version': d['built'][:10].replace('-', '.'), 'resources': PACK}, open(os.path.join(HERE, 'datapackage.json'), 'w'), indent=1)
+# Official sources and default supply prices (from version 2026.12.07)
+OFF = json.load(open(os.path.join(HERE, 'source', 'official-tariffs.json')))['utilities']
+PAGE = 'https://greencalculus.com/data/%s-electricity-rates/'
+n['utility-official-tariffs.csv'] = write('utility-official-tariffs.csv', 'Official tariff or rates page for each utility', [ID, ('name', S, 'Common name'), ('states', S, 'States served'), ('official_source', S, 'What the link is, as named by the utility'), ('official_url', S, 'Link to the tariff, rate book or rates page'), ('kind', S, 'tariff (the filed document), tariff page, rates page, rate summary, price plan or retail plans'), ('facts_checked', S, 'Latest date we read filed figures from this source for the live page, where recorded'), ('archive_url', S, 'Internet Archive copy, where the live site refuses some visitors'), ('note', S, 'Access or regulation note'), ('page_url', S, 'GreenCalculus page for this utility')],
+    [[u['slug'], u['brand'], ' '.join(u.get('states') or []) if isinstance(u.get('states'), list) else (u.get('states') or ''), OFF[u['slug']]['label'], OFF[u['slug']]['url'], OFF[u['slug']]['kind'], OFF[u['slug']].get('checked') or '', OFF[u['slug']].get('archive_url', ''), OFF[u['slug']].get('note', ''), PAGE % u['slug']] for u in U])
+
+P = json.load(open(os.path.join(HERE, 'source', 'price-to-compare.json')))
+BASIS = {'gt': 'generation and transmission', 'g': 'generation only', 'm': 'monthly market supply charge'}
+def nxt(r):
+    x = (r.get('next') or [None])[0]
+    return [x['frm'], x['c'] if x and x.get('c') is not None else None, x['kind'], x.get('note', '')] if x else ['', None, '', '']
+n['price-to-compare-current.csv'] = write('price-to-compare-current.csv', 'Default supply price (price to compare) for %d service areas at %d utilities in 8 retail-choice states' % (len(P['utils']), len({r['page'] for r in P['utils']})), [('area_id', S, 'Default-service area'), ('utility', S, 'Utility page slug'), ('state', S, 'State'), ('name', S, 'Utility or service area'), ('area', S, 'Places served'), ('price_cents_per_kwh', N, 'Default supply price for homes, as filed; first tier or the winter price where it varies'), ('in_force_from', S, 'First day of the price'), ('in_force_to', S, 'Last day, where published'), ('covers', S, 'What the price includes'), ('changes', S, 'When the price normally changes'), ('next_from', S, 'Start of the next known price'), ('next_cents_per_kwh', N, 'Next price, where published'), ('next_status', S, 'approved, projected, auction or filing'), ('note', S, 'Tiers, seasons and other notes'), ('official_url', S, 'Where the utility or regulator publishes it'), ('page_url', S, 'GreenCalculus page')],
+    [[r['id'], r['page'], r['st'], r['name'], r['area'], r['c'], r['frm'], r.get('to') or '', BASIS[r['basis']], r['changes']] + nxt(r)[:3] + [' '.join(filter(None, [r.get('note', ''), nxt(r)[3]])), r['official'], PAGE % r['page']] for r in P['utils']])
+n['price-to-compare-history.csv'] = write('price-to-compare-history.csv', 'Price to compare by month since 2017, one row for each month in the published record (a month the record skips has no row)', [('area_id', S, 'Default-service area'), ('month', S, 'YYYY-MM the price took effect'), ('price_cents_per_kwh', N, 'Default supply price')],
+    [[r['id'], m, c] for r in P['utils'] for m, c in r.get('hist', [])])
+n['supplier-switching-state-reports.csv'] = write('supplier-switching-state-reports.csv', 'What homes on a competitive supplier paid above the default price, from state reports', [('state', S, 'State'), ('who', S, 'Homes covered'), ('period', S, 'Report period'), ('extra_paid_usd', I, 'Paid above the default price in the period, US dollars'), ('cumulative_usd', I, 'Paid above the default price since cumulative_from'), ('cumulative_from', S, 'Start of the cumulative total'), ('source', S, 'Who counted it'), ('source_url', S, 'Report')],
+    [[e['st'], e['who'], e['span'], int(round(e['usd'])), int(round(e['since'])), e['since_from'], e['src'], e['url']] for e in P['evidence']])
+
+json.dump({'name': 'us-utility-electricity-rates', 'title': TITLE, 'licenses': [{'name': 'CC-BY-4.0', 'path': 'https://creativecommons.org/licenses/by/4.0/'}], 'homepage': 'https://greencalculus.com/data/utility-rates/', 'version': VERSION, 'resources': PACK}, open(os.path.join(HERE, 'datapackage.json'), 'w'), indent=1)
 
 L = sorted(U, key=lambda u: -u['latest12']['price']); hi, lo = L[0], L[-1]
 rows = ''.join('| %s | %s | %.1f¢ | $%.0f | %s |\n' % (u['rank'], u['brand'], u['latest12']['price'], u['latest12']['bill'], format(u['homes']['total'], ',')) for u in U[:10])
@@ -54,5 +74,7 @@ p = os.path.join(HERE, 'README.md')
 if os.path.exists(p):
     s = open(p, encoding='utf8').read()
     s = re.sub(r'(<!-- figures -->\n).*?(<!-- /figures -->)', lambda m: m.group(1) + fig + m.group(2), s, flags=re.S)
+    idx = ''.join('| %s | [%s](%s) | %s | %s | [%s](%s) |\n' % (u['rank'], u['brand'], PAGE % u['slug'], ', '.join(u.get('states') or []), ('%.1f¢' % u['latest12']['price']) if u.get('latest12') and u['latest12'].get('price') else 'n/a', OFF[u['slug']]['label'], OFF[u['slug']]['url']) for u in U)
+    s = re.sub(r'(<!-- pages -->\n).*?(<!-- /pages -->)', lambda m: m.group(1) + '| Rank by homes | Utility page | States | Price per kWh, latest 12 months | Official tariff or rates page |\n|---|---|---|---|---|\n' + idx + m.group(2), s, flags=re.S)
     s = re.sub(r'(<!-- files -->\n).*?(<!-- /files -->)', lambda m: m.group(1) + '| File | Rows | What it holds |\n|---|---|---|\n' + files + m.group(2), s, flags=re.S)
     open(p, 'w', encoding='utf8').write(s)

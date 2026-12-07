@@ -1,11 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below. The data come from the US Energy Information Administration."
 type: dataset
-title: "US Utility Residential Electricity Prices, Monthly since 1990"
+title: "US Utility Electricity Rates: Residential Price per kWh at the 40 Largest Utilities, Monthly since 1990"
 abstract: >
   Average residential electricity price, bill and use at the 40 biggest US electric utilities, every month since
   January 1990, from returns filed with the US Energy Information Administration (Form 826, EIA-861M and EIA-861),
   merged across corporate changes, with outages, net-metered rooftop solar, supply split and counties served.
+  Each utility links to its official tariff or rates page, and the 16 utilities in retail-choice states have their
+  default supply price (price to compare) and its history since 2017.
 authors:
   - family-names: Say
     given-names: Jeremiah
@@ -17,17 +19,17 @@ identifiers:
     value: "10.5281/zenodo.24071582"
     description: "Concept DOI (always the latest version)"
   - type: doi
-    value: "10.5281/zenodo.24072524"
-    description: "Version 2026.11.09.2 (EIA data to 2026-08)"
+    value: "10.5281/zenodo.24914147"
+    description: "Version 2026.12.07 (EIA data to 2026-09)"
   - type: url
     value: "https://greencalculus.com/data/utility-rates/"
     description: "Live page, refreshed monthly"
-version: "2026.11.09.2"
-date-released: "2026-11-09"
+version: "2026.12.07"
+date-released: "2026-12-07"
 url: "https://greencalculus.com/data/utility-rates/"
 repository-code: "https://github.com/greencalculus/us-utility-electricity-rates"
 license: CC-BY-4.0
-keywords: [electricity rates, utility rates, residential electricity prices, electric utilities, EIA-861M, EIA-861, SAIDI, net metering, energy affordability, United States]
+keywords: [electricity rates, utility rates, utility electricity rates, residential electricity prices, price per kWh, electric utilities, electricity tariffs, price to compare, retail electricity choice, EIA-861M, EIA-861, SAIDI, net metering, energy affordability, United States]
 references:
   - type: dataset
     title: "Form EIA-861M, Monthly Electric Power Industry Report"

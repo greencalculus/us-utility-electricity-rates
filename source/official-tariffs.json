@@ -1,0 +1,252 @@
+{
+ "note": "Official source for each utility: the tariff, rate book or rates page each GreenCalculus utility page cites as its official source, read from the published pages on 7 December 2026. checked = the latest date we read filed figures from the utility for that page, where recorded.",
+ "utilities": {
+  "fpl": {
+   "url": "https://www.fpl.com/rates/pdf/electric-tariff-section8.pdf",
+   "label": "FPL tariff, Section 8: rate schedules (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-10"
+  },
+  "pge": {
+   "url": "https://www.pge.com/tariffs/en/rate-information/electric-rates.html",
+   "label": "PG&E electric rate schedules",
+   "kind": "tariff page",
+   "checked": "2026-11-09"
+  },
+  "sce": {
+   "url": "https://www.sce.com/regulatory/tariff-books",
+   "label": "SCE tariff books",
+   "kind": "tariff page",
+   "checked": "2026-11-09"
+  },
+  "comed": {
+   "url": "https://www.comed.com/current-rates-tariffs",
+   "label": "ComEd current rates and tariffs",
+   "kind": "tariff page",
+   "checked": "2026-12-05"
+  },
+  "con-edison": {
+   "url": "https://www.coned.com/-/media/files/coned/documents/rates/electric/psc-10/electric-tariff.pdf",
+   "label": "Con Edison electric tariff, PSC No. 10",
+   "kind": "tariff",
+   "checked": "2026-12-04"
+  },
+  "dominion-energy": {
+   "url": "https://www.dominionenergy.com/virginia/rates-and-tariffs/residential-rates",
+   "label": "Dominion Energy Virginia residential rates and tariffs",
+   "kind": "rates page",
+   "checked": null
+  },
+  "georgia-power": {
+   "url": "https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/r.pdf",
+   "label": "Georgia Power Rate R-31, residential service (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-10"
+  },
+  "dte-energy": {
+   "url": "https://www.dteenergy.com/content/dam/dteenergy/deg/website/common/service-and-price/rate-cards/DTEElectricRateBook.pdf",
+   "label": "DTE Electric rate book",
+   "kind": "tariff",
+   "checked": "2026-11-16"
+  },
+  "pseg": {
+   "url": "https://nj.pseg.com/aboutpseg/regulatorypage/electrictariffs",
+   "label": "PSE&G electric tariffs",
+   "kind": "tariff page",
+   "checked": null
+  },
+  "pacificorp": {
+   "url": "https://www.rockymountainpower.net/about/rates-regulation/utah-rates-tariffs.html",
+   "label": "Rocky Mountain Power Utah rates and tariffs (PacifiCorp also serves OR, WY, WA, ID, CA)",
+   "kind": "tariff page",
+   "checked": "2026-11-20"
+  },
+  "duke-energy-florida": {
+   "url": "https://www.duke-energy.com/home/billing/rates?jur=FL01",
+   "label": "Duke Energy Florida rates and tariffs (Rate RS-1)",
+   "kind": "rates page",
+   "checked": "2026-11-21",
+   "note": "duke-energy.com may refuse visitors outside the US; the Internet Archive keeps copies.",
+   "archive_url": "https://web.archive.org/web/20261009062754id_/https://www.duke-energy.com/-/media/pdfs/for-your-home/rates/rates-fl/pe-rates-rs-1.pdf?rev=7013e7ad661a4cf0ae54c7b1170112c4"
+  },
+  "firstenergy-pennsylvania": {
+   "url": "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/PA/tariffs/fe-pa-retail-tariff.pdf",
+   "label": "FirstEnergy Pennsylvania retail tariff (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-20"
+  },
+  "consumers-energy": {
+   "url": "https://www.consumersenergy.com/-/media/CE/Documents/rates/electric-rate-book.pdf",
+   "label": "Consumers Energy electric rate book",
+   "kind": "tariff",
+   "checked": "2026-11-16"
+  },
+  "peco": {
+   "url": "https://www.peco.com/my-account/my-dashboard/rates-tariffs/electric-service/current-electric",
+   "label": "PECO current electric rates and tariff",
+   "kind": "tariff page",
+   "checked": "2026-11-10"
+  },
+  "national-grid-new-york": {
+   "url": "https://ets.dps.ny.gov/ets_web/search/searchShortcutEffective.cfm?serviceType=ELECTRIC",
+   "label": "National Grid NY tariff, NY Department of Public Service electronic tariff system",
+   "kind": "tariff",
+   "checked": null
+  },
+  "duke-energy-progress": {
+   "url": "https://www.duke-energy.com/home/billing/de-progress-rates",
+   "label": "Duke Energy Progress rates",
+   "kind": "rates page",
+   "checked": "2026-11-22",
+   "note": "duke-energy.com may refuse visitors outside the US; the Internet Archive keeps copies."
+  },
+  "xcel-energy-minnesota": {
+   "url": "https://www.xcelenergy.com/company/rates_and_regulations/rates/rate_books",
+   "label": "Xcel Energy Minnesota electric rate book",
+   "kind": "tariff",
+   "checked": null
+  },
+  "ladwp": {
+   "url": "https://www.ladwp.com/account/customer-service/electric-rates/residential-rates",
+   "label": "LADWP residential electric rates",
+   "kind": "rates page",
+   "checked": null
+  },
+  "xcel-energy-colorado": {
+   "url": "https://www.xcelenergy.com/company/rates_and_regulations/rates/rate_books",
+   "label": "Xcel Energy Colorado electric rate book",
+   "kind": "tariff",
+   "checked": null
+  },
+  "sdge": {
+   "url": "https://www.sdge.com/rates-and-regulations/current-and-effective-tariffs",
+   "label": "SDG&E current and effective tariffs",
+   "kind": "tariff page",
+   "checked": "2026-11-10"
+  },
+  "aep-ohio": {
+   "url": "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf",
+   "label": "AEP Ohio tariff book (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-18"
+  },
+  "alabama-power": {
+   "url": "https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/fd.pdf",
+   "label": "Alabama Power Rate FD, family dwelling (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-17"
+  },
+  "ppl-electric": {
+   "url": "https://www.pplelectric.com/site/-/media/PPLElectric/At-Your-Service/Docs/Current-Electric-Tariff/2026/October/402master4_posted-10-2-26.pdf",
+   "label": "PPL Electric tariff, Pa. P.U.C. No. 202 (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-10"
+  },
+  "aps": {
+   "url": "https://www.aps.com/en/Utility/Regulatory-and-Legal/Rates-Schedules-and-Adjustors",
+   "label": "APS rate schedules",
+   "kind": "tariff page",
+   "checked": null
+  },
+  "bge": {
+   "url": "https://www.bge.com/my-account/my-dashboard/rates-tariffs/electric-service-rates-tariffs",
+   "label": "BGE electric rates and tariffs",
+   "kind": "tariff page",
+   "checked": null
+  },
+  "eversource-connecticut": {
+   "url": "https://www.eversource.com/docs/default-source/rates-tariffs/ct-electric/rate-1-ct.pdf",
+   "label": "Eversource Connecticut Rate 1, residential (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-09"
+  },
+  "puget-sound-energy": {
+   "url": "https://www.pse.com/en/pages/rates/electric-tariffs-and-rules",
+   "label": "Puget Sound Energy electric tariffs and rules",
+   "kind": "tariff page",
+   "checked": null
+  },
+  "ameren-missouri": {
+   "url": "https://www.ameren.com/missouri/residential/rates",
+   "label": "Ameren Missouri residential electric rates (tariff sheets)",
+   "kind": "rates page",
+   "checked": "2026-11-21"
+  },
+  "srp": {
+   "url": "https://www.srpnet.com/price-plans/residential-electric/basic",
+   "label": "SRP Basic price plan (SRP is a public power district; its board sets prices)",
+   "kind": "price plan",
+   "checked": null,
+   "note": "Not regulated by the Arizona Corporation Commission; prices are set by its elected board."
+  },
+  "ameren-illinois": {
+   "url": "https://www.ameren.com/illinois/residential/rates/electric-rates",
+   "label": "Ameren Illinois electric rates",
+   "kind": "rates page",
+   "checked": null
+  },
+  "we-energies": {
+   "url": "https://www.we-energies.com/pdfs/etariffs/wisconsin/elecrateswi.pdf",
+   "label": "We Energies Wisconsin electric rate book, Volume 19 (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-22"
+  },
+  "jcpl": {
+   "url": "https://www.firstenergycorp.com/customer_choice/new_jersey/new_jersey_tariffs.html",
+   "label": "JCP&L New Jersey tariffs (FirstEnergy)",
+   "kind": "tariff page",
+   "checked": null
+  },
+  "pseg-long-island": {
+   "url": "https://www.lipower.org/wp-content/uploads/2026/10/LIPA-Tariff-October-2026-linked.pdf",
+   "label": "LIPA Tariff for Electric Service, October 2026 edition (PDF)",
+   "kind": "tariff",
+   "checked": null
+  },
+  "entergy-louisiana": {
+   "url": "https://www.entergylouisiana.com/residential/ell-tariffs",
+   "label": "Entergy Louisiana tariffs (Schedule RS and riders)",
+   "kind": "tariff page",
+   "checked": "2026-12-07"
+  },
+  "ohio-edison": {
+   "url": "https://www.firstenergycorp.com/content/dam/customer/Customer%20Choice/Files/Ohio/tariffs/OE-2026-Electric-Service.pdf",
+   "label": "Ohio Edison tariff, P.U.C.O. No. 11 (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-19"
+  },
+  "duke-energy-carolinas": {
+   "url": "https://www.duke-energy.com/-/media/pdfs/for-your-home/rates/electric-nc/ncschedulers.pdf",
+   "label": "Duke Energy Carolinas North Carolina Schedule RS (PDF)",
+   "kind": "tariff",
+   "checked": "2026-11-30",
+   "note": "duke-energy.com may refuse visitors outside the US; the Internet Archive keeps copies."
+  },
+  "eversource-massachusetts": {
+   "url": "https://www.eversource.com/residential/account-billing/manage-bill/about-your-bill/rates-tariffs/electric-delivery-rates",
+   "label": "Eversource Massachusetts delivery and supply rates",
+   "kind": "rates page",
+   "checked": "2026-11-09"
+  },
+  "national-grid-massachusetts": {
+   "url": "https://www.nationalgridus.com/media/pdfs/billing-payments/electric-rates/ma/resitable.pdf",
+   "label": "National Grid Massachusetts Basic Service rates for residential customers, from 1 August 2026 (PDF)",
+   "kind": "rate summary",
+   "checked": "2026-11-15"
+  },
+  "reliant": {
+   "url": "https://www.powertochoose.org/",
+   "label": "Power to Choose (Public Utility Commission of Texas): Reliant is a retail provider, priced per plan",
+   "kind": "retail plans",
+   "checked": null,
+   "note": "Texas retail electricity provider in the ERCOT market: no utility tariff. Each plan has an Electricity Facts Label; the wires company (CenterPoint, Oncor and others) charges delivery."
+  },
+  "txu-energy": {
+   "url": "https://www.powertochoose.org/",
+   "label": "Power to Choose (Public Utility Commission of Texas): TXU Energy is a retail provider, priced per plan",
+   "kind": "retail plans",
+   "checked": null,
+   "note": "Texas retail electricity provider in the ERCOT market: no utility tariff. Each plan has an Electricity Facts Label; the wires company (CenterPoint, Oncor and others) charges delivery."
+  }
+ }
+}
